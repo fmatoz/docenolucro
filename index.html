@@ -23,7 +23,7 @@
 <main id="conteudo">
 <div class="hero-band">
 <section class="hero hero-vsl wrap" id="inicio" aria-labelledby="hero-title">
-  <div class="hero-copy"><h1 id="hero-title">Saiba quanto cobrar.<br><em>E quanto sobra em cada receita.</em></h1><p class="hero-description">Calcule seus custos, defina seu preço e veja o lucro estimado de cada doce. Tudo em uma planilha fácil de usar.</p></div>
+  <div class="hero-copy"><p class="hero-audience">PARA QUEM VENDE DOCES E BOLOS</p><h1 id="hero-title">Saiba quanto cobrar pelos seus doces.<br><em>E quanto sobra em cada receita.</em></h1><p class="hero-description">Você preenche os custos. A planilha calcula o preço e o lucro estimado.<br class="desktop-break"> Veja no vídeo como é simples usar.</p></div>
   <div class="vsl-frame" id="vsl-container" data-state="pending" aria-label="Apresentação do Doce no Lucro">
     <div class="vsl-cover" id="vsl-cover"><img id="vsl-poster" src="assets/doce-no-lucro-vsl-poster-38a2ee64580b.webp" alt="Apresentação do Doce no Lucro: saiba quanto cobrar e quanto sobra em cada receita." width="1280" height="720" fetchpriority="high"><p class="vsl-pending" id="vsl-pending">Apresentação em vídeo em breve</p></div>
     <video id="vsl-video" playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de apresentação do Doce no Lucro" hidden></video>
@@ -31,7 +31,7 @@
     <div class="vsl-end" id="vsl-end" hidden><p>Clique no botão abaixo e garanta sua planilha + 3 bônus por <span data-price>R$ 10,00</span>!</p><a class="button primary" href="#plano" data-track="vsl_offer_cta">Quero minha planilha + 3 bônus</a><button id="vsl-replay" type="button">Assistir novamente</button></div>
   </div>
   <p class="vsl-error" id="vsl-error" role="status" hidden>Não foi possível carregar o vídeo. <button id="vsl-retry" type="button">Tentar novamente</button></p>
-  <div class="hero-action"><a class="button primary" href="#plano" data-track="hero_cta">Quero minha planilha + 3 bônus</a><p class="cta-note">Comece por <strong data-price>R$ 10,00</strong> · Sem mensalidade</p></div>
+  <div class="hero-action"><a class="button primary" href="#plano" data-track="hero_cta">Quero minha planilha + 3 bônus</a><p class="cta-note">Pagamento único de <strong data-price>R$ 10,00</strong> · Sem mensalidade</p></div>
   <div class="hero-facts"><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Google Planilhas</span><span><svg aria-hidden="true"><use href="#icon-check"/></svg>7 dias de garantia</span></div>
 </section></div>
 
@@ -68,23 +68,23 @@
 </div></section>
 
 <section class="preview-section section" id="previa" aria-labelledby="preview-title"><div class="wrap">
-  <div class="section-heading"><p class="eyebrow">DÊ UMA OLHADA</p><h2 id="preview-title">Veja como fica <em>na prática.</em></h2><p>Toque em um doce para ver o exemplo.</p></div>
+  <div class="section-heading"><p class="eyebrow">DO CUSTO AO PREÇO</p><h2 id="preview-title">Uma receita.<br><em>A conta pronta para você.</em></h2><p>Escolha um doce e veja um exemplo.</p></div>
     <div class="hero-media">
       <div class="sheet-demo" aria-labelledby="demo-heading">
-        <div class="demo-topbar"><span class="sheet-mark" aria-hidden="true">▦</span><div><strong id="demo-heading">Doce no Lucro</strong><span>Uma prévia do cálculo</span></div><span class="demo-tag">GOOGLE PLANILHAS</span></div>
+        <div class="demo-topbar"><span class="sheet-mark" aria-hidden="true">▦</span><div><strong id="demo-heading">Doce no Lucro</strong><span>Veja o que a planilha calcula</span></div><span class="demo-tag">EXEMPLO</span></div>
         <div class="demo-tabs" role="group" aria-label="Escolha um exemplo de doce">
           <button type="button" data-example="brigadeiro" aria-pressed="true">Brigadeiro</button><button type="button" data-example="brownie" aria-pressed="false">Brownie</button><button type="button" data-example="pote" aria-pressed="false">Bolo no pote</button>
         </div>
         <div class="demo-body" aria-live="polite" aria-atomic="true">
           <div class="demo-recipe"><div><span class="small-label">EXEMPLO DE PRODUÇÃO</span><h2 id="demo-name">Brigadeiro tradicional</h2></div><span class="quantity" id="demo-quantity">100 unidades</span></div>
-          <div class="demo-numbers"><div><span>Custo total da produção</span><strong id="demo-cost">R$ 107,33</strong><small>Com trabalho e despesas</small></div><div class="demo-highlight"><span>Preço sugerido por unidade</span><strong id="demo-unit">R$ 1,50</strong><small>Exemplo de venda no Pix</small></div></div>
-          <div class="demo-results"><div><span>Faturamento da produção</span><strong id="demo-revenue">R$ 150,00</strong></div><div><span>Lucro estimado da produção</span><strong id="demo-profit">R$ 42,67</strong></div></div>
-          <div class="demo-bottom"><span>Custo por unidade <b id="demo-cost-unit">R$ 1,07</b></span><span>Margem estimada <b id="demo-margin">28,4%</b></span></div>
+          <div class="demo-input"><div><span class="demo-step">01 · SEUS CUSTOS</span><span class="demo-input-label">Para fazer essa receita</span><small>Ingredientes, embalagem, trabalho e despesas.</small></div><strong id="demo-cost">R$ 107,33</strong></div>
+          <div class="demo-output"><p class="demo-step">02 · A PLANILHA CALCULA</p><div class="demo-answers"><div><span>Quanto cobrar por doce</span><strong id="demo-unit">R$ 1,50</strong><small>Preço sugerido neste exemplo</small></div><div><span>Quanto sobra na receita</span><strong id="demo-profit">R$ 42,67</strong><small>Lucro estimado ao vender tudo</small></div></div></div>
+          <details class="demo-details"><summary>Ver os detalhes do cálculo</summary><dl><div><dt>Total das vendas</dt><dd id="demo-revenue">R$ 150,00</dd></div><div><dt>Custo de cada doce</dt><dd id="demo-cost-unit">R$ 1,07</dd></div><div><dt>Margem estimada</dt><dd id="demo-margin">28,4%</dd></div></dl></details>
         </div>
-        <p class="demo-caption">Demonstração interativa com valores ilustrativos. O resultado real depende dos seus custos e das condições de venda.</p>
+        <p class="demo-caption">Exemplo ilustrativo de venda no Pix. Na sua cópia, os valores mudam conforme seus custos e a margem que você escolher.</p>
       </div>
     </div>
-
+    <div class="preview-action"><a class="button primary" href="#plano" data-track="preview_offer_cta">Quero calcular o preço dos meus doces</a></div>
 </div></section>
 
 <section class="offer-section section" id="plano" aria-labelledby="offer-title"><div class="wrap">
@@ -121,7 +121,7 @@
 <footer class="site-footer"><div class="wrap"><a class="brand" href="#inicio"><img src="assets/doce-icon.svg" width="36" height="36" alt="">doce<span>no lucro</span></a><p>Mais clareza na conta. Mais cuidado com o seu negócio.</p><div class="footer-links"><button type="button" data-open-dialog="privacy-dialog">Privacidade</button><button type="button" data-open-dialog="terms-dialog">Termos de uso</button></div><small>© <span id="year">2026</span> Doce no Lucro. Todos os direitos reservados.</small></div></footer>
 
 <dialog id="availability-dialog" aria-labelledby="availability-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button><p class="eyebrow">DOCE NO LUCRO</p><h2 id="availability-title">Estamos preparando<br>a abertura das vendas.</h2><p>A compra ainda não está disponível. Volte em breve para garantir sua planilha e os três bônus.</p><button class="button primary" type="button" data-close-dialog>Entendi</button></dialog>
-<dialog id="privacy-dialog" aria-labelledby="privacy-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button><h2 id="privacy-title">Privacidade</h2><p>Esta versão de apresentação não envia eventos de medição ao pixel ou ao serviço de rastreamento. Os botões dos exemplos alteram apenas a demonstração nesta página.</p><p>Ao abrir as vendas, o checkout será responsável pelo tratamento dos dados necessários ao pedido e ao pagamento, conforme sua própria política. Não informe dados pessoais nos parâmetros do endereço da página.</p><p id="privacy-contact" hidden></p></dialog>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button><h2 id="privacy-title">Privacidade</h2><p>Esta página usa o Pixel da Meta e nosso serviço de rastreamento para medir visitas, uso do vídeo e cliques nos botões, além dos parâmetros de campanha do endereço. Essas informações ajudam a entender o desempenho dos anúncios. Os valores que você vê na demonstração são exemplos; não são dados do seu negócio.</p><p>O checkout da Wiapy trata os dados necessários ao pedido e ao pagamento conforme sua própria política de privacidade. Não informe dados pessoais nos parâmetros do endereço da página.</p><p id="privacy-contact" hidden></p></dialog>
 <dialog id="terms-dialog" aria-labelledby="terms-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button><h2 id="terms-title">Termos de uso</h2><p>O Doce no Lucro é uma ferramenta digital de apoio à precificação para uso no Google Planilhas. Os exemplos de valores são ilustrativos. A precisão dos resultados depende dos dados preenchidos e atualizados por você.</p><p>A ferramenta não garante vendas ou lucro e não substitui orientação contábil. A compra inclui os materiais descritos na oferta; produtos opcionais têm condições próprias. A cópia adquirida é para uso no seu negócio, sem autorização de revenda ou distribuição.</p><p>O prazo para solicitar reembolso é de 7 dias após a compra, pelo canal informado na confirmação do pedido.</p></dialog>
 </body>
 </html>
