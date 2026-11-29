@@ -227,11 +227,11 @@
     video.addEventListener("pause", update);
     video.addEventListener("ended", () => { emitVideo("vsl_complete"); update(); });
     video.addEventListener("timeupdate", () => {
-      // Barra de progresso "rápida no começo": 1-(1-p)^2.4 (10% do vídeo = 22% da barra, 50% = 81%).
+      // Barra de progresso "rápida no começo": 1-(1-p)^3.2 (10% do vídeo = 29% da barra, 50% = 89%).
       const bar = $("#vsl-bar");
       if (bar?.style && Number.isFinite(video.duration) && video.duration > 0) {
         const p = Math.min(1, video.currentTime / video.duration);
-        bar.style.width = ((1 - Math.pow(1 - p, 2.4)) * 100).toFixed(2) + "%";
+        bar.style.width = ((1 - Math.pow(1 - p, 3.2)) * 100).toFixed(2) + "%";
       }
       if (!started || video.muted || !Number.isFinite(video.duration) || video.duration <= 0) return;
       [25, 50, 75].forEach(percent => {
