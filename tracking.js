@@ -42,6 +42,8 @@
   };
   const sent = new Set();
   const buffered = new Set();
+  // Valor do plano clicado (Básico ou Completo) para IC e relatórios.
+  let planValue = Number(config.price) || 0;
   const readMetaCookie = (name) => {
     try { return (document.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(name + "="))?.slice(name.length + 1) || ""; }
     catch { return ""; }
@@ -72,12 +74,15 @@
     return url;
   };
   const updateLinks = () => {
-    let checkout;
-    try { checkout = new URL(config.checkoutUrl); } catch { return; }
-    if (checkout.protocol !== "https:") return;
-    decorate(checkout);
-    document.querySelectorAll('[data-track="checkout_cta"]')
-      .forEach(link => { link.href = checkout.href; });
+    document.querySelectorAll('[data-track="checkout_cta"]').forEach(link => {
+      const plan = link.dataset?.plan;
+      const raw = plan && plan !== "completo" ? config.plans?.[plan]?.checkoutUrl : config.checkoutUrl;
+      let checkout;
+      try { checkout = new URL(raw); } catch { return; }
+      if (checkout.protocol !== "https:") return;
+      decorate(checkout);
+      link.href = checkout.href;
+    });
   };
   window.DOCE_NO_LUCRO_TRACKING = Object.freeze({ decorate });
 
@@ -120,7 +125,7 @@
         window.fbq("trackSingle", pixelId, "ViewContent", properties, { eventID: "view_" + pageId });
       } else if (event === "initiate_checkout") {
         window.fbq("trackSingle", pixelId, "InitiateCheckout", {
-          ...properties, value: Number(config.price) || 0, currency: "BRL", num_items: 1
+          ...properties, value: planValue, currency: "BRL", num_items: 1
         }, options);
       } else if (/^vsl_(play|25|50|75|complete)$/.test(event)) {
         window.fbq("trackSingleCustom", pixelId, event, {}, options);
@@ -144,7 +149,7 @@
       fbp: consent === true ? readMetaCookie("_fbp") : "",
       fbc: consent === true ? readMetaCookie("_fbc") : "",
       offer_name: settings.offerName,
-      offer_value: Number(config.price) || 0,
+      offer_value: planValue,
       page_url: location.origin + location.pathname,
       user_agent: navigator.userAgent.slice(0, 500)
     };
@@ -155,6 +160,10 @@
   };
   window.addEventListener("docenolucro:event", ({ detail }) => {
     const name = detail?.name;
+    if (name === "checkout_cta") {
+      const plan = detail?.plan;
+      planValue = Number(plan && plan !== "completo" ? config.plans?.[plan]?.price : config.price) || Number(config.price) || 0;
+    }
     const event = name === "checkout_cta"
       ? detail.checkoutConfigured ? "initiate_checkout" : null
       : ["vsl_play", "vsl_25", "vsl_50", "vsl_75", "vsl_complete"].includes(name) ? name : null;

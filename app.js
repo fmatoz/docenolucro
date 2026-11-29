@@ -64,34 +64,43 @@
     $("#depoimentos").hidden = false;
   }
 
-  let checkout;
-  try {
-    const url = new URL(config.checkoutUrl);
-    if (url.protocol === "https:" && !url.username && !url.password) checkout = url;
-  } catch { /* A página pode ser revisada antes da abertura das vendas. */ }
-  const purchase = $("#purchase-button");
-  if (checkout) {
-    window.DOCE_NO_LUCRO_TRACKING?.decorate(checkout);
-    const incoming = new URLSearchParams(location.search);
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid", "gclid"].forEach((key) => {
-      const value = incoming.get(key);
-      if (value && !checkout.searchParams.has(key)) checkout.searchParams.set(key, value);
-    });
-    purchase.href = checkout.href;
-    purchase.rel = "nofollow";
-  }
+  // Cada plano tem seu checkout; "completo" usa config.checkoutUrl.
+  const plans = config.plans || {};
+  const planUrl = (plan) => (plan && plan !== "completo" ? plans[plan]?.checkoutUrl : config.checkoutUrl);
+  document.querySelectorAll("[data-plan-price]").forEach((element) => {
+    const price = plans[element.dataset.planPrice]?.price;
+    if (Number.isFinite(price) && price > 0) element.textContent = money.format(price);
+  });
+  const checkouts = new Map();
   let dialogTrigger;
   const openDialog = (id, trigger) => {
     dialogTrigger = trigger;
     document.getElementById(id).showModal();
   };
-  if (!checkout) purchase.addEventListener("click", (event) => {
-    event.preventDefault();
-    openDialog("availability-dialog", purchase);
+  document.querySelectorAll("a[data-plan]").forEach((purchase) => {
+    let checkout;
+    try {
+      const url = new URL(planUrl(purchase.dataset.plan));
+      if (url.protocol === "https:" && !url.username && !url.password) checkout = url;
+    } catch { /* Plano ainda sem checkout. */ }
+    checkouts.set(purchase, checkout);
+    if (checkout) {
+      window.DOCE_NO_LUCRO_TRACKING?.decorate(checkout);
+      const incoming = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid", "gclid"].forEach((key) => {
+        const value = incoming.get(key);
+        if (value && !checkout.searchParams.has(key)) checkout.searchParams.set(key, value);
+      });
+      purchase.href = checkout.href;
+      purchase.rel = "nofollow";
+    } else purchase.addEventListener("click", (event) => {
+      event.preventDefault();
+      openDialog("availability-dialog", purchase);
+    });
   });
   document.querySelectorAll("[data-track]").forEach((element) => {
     element.addEventListener("click", () => window.dispatchEvent(new CustomEvent("docenolucro:event", {
-      detail: { name: element.dataset.track, checkoutConfigured: Boolean(checkout) }
+      detail: { name: element.dataset.track, plan: element.dataset.plan || "", checkoutConfigured: element.dataset.plan ? Boolean(checkouts.get(element)) : [...checkouts.values()].some(Boolean) }
     })));
   });
   document.querySelectorAll("[data-open-dialog]").forEach((button) => button.addEventListener("click", () => openDialog(button.dataset.openDialog, button)));

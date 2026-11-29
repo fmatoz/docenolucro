@@ -26,7 +26,7 @@ assert(!/1795323998419205|pay\.wiapy\.com\/v9l2cgEla5fk|Gottman|Algoe|Aron|Fredr
 assert(!ids.includes('referencias'), 'Seção dos pesquisadores deve ser removida');
 const order = ['inicio', 'depoimentos', 'conta', 'plano', 'garantia'].map(id => html.indexOf('id="' + id + '"'));
 assert(order.every((value, index) => value >= 0 && (!index || value > order[index - 1])), 'Ordem das seções inválida');
-if (!config.checkoutUrl) {
+if (!config.checkoutUrl && !Object.values(config.plans || {}).some(plan => plan?.checkoutUrl)) {
   assert.equal(config.tracking.enabled, false, 'Apresentação sem checkout não deve enviar tracking');
   assert.equal(config.tracking.metaPixelId, '', 'Pixel da nova oferta ainda não foi definido');
 }

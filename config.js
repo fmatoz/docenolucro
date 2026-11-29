@@ -1,8 +1,13 @@
 /* Configure o novo checkout e o pixel desta oferta antes de abrir as vendas. */
 window.DOCE_NO_LUCRO_CONFIG = Object.freeze({
-  checkoutUrl: "https://pay.wiapy.com/ShAhZYwpBE84",
+  // Plano Completo (app + planilha + bônus). Coloque aqui o checkout de R$ 27.
+  checkoutUrl: "",
   price: 27,
   originalPrice: 124,
+  // Plano Básico (planilha + bônus em PDF).
+  plans: {
+    basico: { price: 10, checkoutUrl: "https://pay.wiapy.com/ShAhZYwpBE84" }
+  },
   supportEmail: "",
   // VSL horizontal: arquivo MP4/WebM local em assets/ ou URL HTTPS direta.
   videoUrl: "assets/doce-no-lucro-vsl-d3f09b240505.mp4",

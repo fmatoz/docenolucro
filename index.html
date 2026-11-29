@@ -28,10 +28,10 @@
     <div class="vsl-cover" id="vsl-cover"><img id="vsl-poster" src="assets/doce-no-lucro-vsl-poster-38a2ee64580b.webp" alt="Apresentação do Doce no Lucro: saiba quanto cobrar e quanto sobra em cada receita." width="1280" height="720" fetchpriority="high"><p class="vsl-pending" id="vsl-pending">Apresentação em vídeo em breve</p></div>
     <video id="vsl-video" playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de apresentação do Doce no Lucro" hidden></video>
     <button class="vsl-toggle" id="vsl-play" type="button" aria-label="Assistir ao vídeo com som" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg><span id="vsl-play-label">Assista esse Vídeo e Veja como Funciona!</span></button>
-    <div class="vsl-end" id="vsl-end" hidden><p>Clique no botão abaixo e garanta seu app + 4 bônus por <span data-price>R$ 10,00</span>!</p><a class="button primary" href="#plano" data-track="vsl_offer_cta">Quero o app + 4 bônus</a><button id="vsl-replay" type="button">Assistir novamente</button></div>
+    <div class="vsl-end" id="vsl-end" hidden><p>Clique no botão abaixo e garanta o seu kit a partir de <span data-plan-price="basico">R$ 10,00</span>!</p><a class="button primary" href="#plano" data-track="vsl_offer_cta">Quero meu kit</a><button id="vsl-replay" type="button">Assistir novamente</button></div>
   </div>
   <p class="vsl-error" id="vsl-error" role="status" hidden>Não foi possível carregar o vídeo. <button id="vsl-retry" type="button">Tentar novamente</button></p>
-  <div class="hero-action"><a class="button primary" href="#plano" data-track="hero_cta">Quero o app + 4 bônus</a><p class="cta-note">Pagamento único de <strong data-price>R$ 10,00</strong> · Sem mensalidade</p></div>
+  <div class="hero-action"><a class="button primary" href="#plano" data-track="hero_cta">Quero meu kit</a><p class="cta-note">A partir de <strong data-plan-price="basico">R$ 10,00</strong> · Pagamento único</p></div>
   <div class="hero-facts"><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Funciona no celular</span><span><svg aria-hidden="true"><use href="#icon-check"/></svg>7 dias de garantia</span></div>
 </section></div>
 
@@ -65,9 +65,9 @@
 </div></section>
 
 <section class="offer-section section" id="plano" aria-labelledby="offer-title"><div class="wrap">
-  <div class="section-heading"><p class="eyebrow">CONDIÇÃO DE LANÇAMENTO</p><h2 id="offer-title">O app completo.<br><em>A planilha e os bônus. Tudo seu.</em></h2></div>
-  <div class="offer-layout"><div class="offer-card">
-    <div class="offer-summary"><p class="eyebrow">DOCE NO LUCRO</p><h3>Seu kit de <em>precificação</em></h3><p class="offer-format">Direto no seu celular</p></div>
+  <div class="section-heading"><p class="eyebrow">CONDIÇÃO DE LANÇAMENTO</p><h2 id="offer-title">Escolha o seu<br><em>kit de precificação.</em></h2><p>Pagamento único. Sem mensalidade.</p></div>
+  <div class="offer-layout plans"><div class="offer-card plan-full"><span class="plan-ribbon">MAIS ESCOLHIDO</span>
+    <div class="offer-summary"><p class="eyebrow">PLANO COMPLETO</p><h3>App + planilha <em>+ bônus</em></h3><p class="offer-format">No celular e no computador</p></div>
     <div class="offer-deliverables">
       <div class="main-deliverable"><img class="offer-product-cover" src="assets/doce-capa-kit.webp" alt="" width="84" height="84" loading="lazy" decoding="async"><div><span class="item-label">PRODUTO PRINCIPAL</span><h4>App Doce no Lucro</h4><p>Preço certo, lucro de cada doce e simulador de encomendas.</p></div><s class="item-value">R$ 47</s></div>
       <p class="bonus-divider">+ 4 BÔNUS INCLUÍDOS</p>
@@ -77,7 +77,19 @@
 <div class="bonus-deliverable"><img src="assets/doce-capa-kit.webp" width="72" height="72" alt="" loading="lazy"><div><span class="item-label">BÔNUS 04</span><h4>Planilha no Google Planilhas</h4></div><s class="item-value">R$ 27</s></div>
       <div class="support-deliverable"><span class="support-mark" aria-hidden="true"><svg><use href="#icon-whatsapp"/></svg></span><div><span class="item-label">TAMBÉM INCLUÍDO</span><h4>Suporte no WhatsApp</h4><p>Ajuda para usar seu app.</p></div><b class="item-value is-free">Grátis</b></div>
     </div>
-    <div class="offer-checkout"><div class="price-block" id="price-block"><p class="original-price" id="original-price" hidden>De <s id="original-price-label">R$ 97,00</s> por apenas</p><strong id="price-label">R$ 10,00</strong><span class="price-caption">App + planilha + 3 bônus + suporte · Sem mensalidade</span></div><a class="button primary purchase-button" id="purchase-button" href="#plano" data-track="checkout_cta">Quero garantir meu kit por <span data-price>R$ 10,00</span></a><div class="checkout-trust"><span><svg aria-hidden="true"><use href="#icon-check"/></svg>7 dias de garantia</span><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Produto digital</span></div></div>
+    <div class="offer-checkout"><div class="price-block" id="price-block"><p class="original-price" id="original-price" hidden>De <s id="original-price-label">R$ 97,00</s> por apenas</p><strong id="price-label">R$ 10,00</strong><span class="price-caption">App + planilha + 3 bônus + suporte · Sem mensalidade</span></div><a class="button primary purchase-button" id="purchase-button" href="#plano" data-track="checkout_cta" data-plan="completo">Quero o completo por <span data-price>R$ 27,00</span></a><div class="checkout-trust"><span><svg aria-hidden="true"><use href="#icon-check"/></svg>7 dias de garantia</span><span><svg aria-hidden="true"><use href="#icon-check"/></svg>Produto digital</span></div></div>
+  </div>
+  <div class="offer-card plan-basic">
+    <div class="offer-summary"><p class="eyebrow">PLANO BÁSICO</p><h3>Só a <em>planilha</em></h3><p class="offer-format">No Google Planilhas, pelo computador</p></div>
+    <ul class="plan-list">
+      <li class="yes">Planilha Doce no Lucro</li>
+      <li class="yes">Mensagens para WhatsApp (PDF)</li>
+      <li class="yes">Checklist da encomenda (PDF)</li>
+      <li class="no">App no celular</li>
+      <li class="no">Simulador de encomendas</li>
+      <li class="no">Pedidos com checklist</li>
+    </ul>
+    <div class="offer-checkout"><div class="price-block"><strong class="plan-price" data-plan-price="basico">R$ 10,00</strong><span class="price-caption">Planilha + bônus em PDF · Sem mensalidade</span></div><a class="button purchase-button plan-basic-button" id="purchase-basic" href="#plano" data-track="checkout_cta" data-plan="basico">Quero só a planilha por <span data-plan-price="basico">R$ 10,00</span></a></div>
   </div></div>
 </div></section>
 
@@ -91,9 +103,9 @@
 <section class="faq wrap section" aria-labelledby="faq-title"><div class="section-heading"><h2 id="faq-title">Ficou alguma dúvida?</h2></div><div class="faq-items">
   <details><summary>É fácil de usar?</summary><p>Sim. Você cadastra o que compra e monta suas receitas; o app faz as contas. Ele já vem com um exemplo pronto e um vídeo mostrando o passo a passo.</p></details>
   <details><summary>Funciona no celular?</summary><p>Sim! É um app que você instala na tela inicial do celular, sem baixar nada da loja. Funciona até sem internet, e você pode salvar um backup dos seus dados quando quiser.</p></details>
-  <details><summary>E se eu preferir usar no computador?</summary><p>Você também recebe a planilha Doce no Lucro no Google Planilhas, com as mesmas contas do app. É só fazer uma cópia para o seu Google Drive.</p></details>
+  <details><summary>Qual a diferença entre os planos?</summary><p>O Básico tem a planilha no Google Planilhas e os bônus em PDF, ideal para quem usa computador. O Completo tem tudo isso mais o app no celular, com simulador de encomendas e controle de pedidos.</p></details>
   <details><summary>Como recebo o acesso?</summary><p>Após a aprovação do pagamento, o link do app chega no e-mail informado na compra. É só abrir no celular e instalar na tela inicial.</p></details>
-  <details><summary>Tem mensalidade?</summary><p>Não. O preço inclui o app, a planilha, os três bônus e o suporte no WhatsApp. Produtos opcionais no checkout são cobrados separadamente, se você escolher.</p></details>
+  <details><summary>Tem mensalidade?</summary><p>Não. O preço do plano escolhido inclui tudo o que está nele, os bônus e o suporte no WhatsApp. Produtos opcionais no checkout são cobrados separadamente, se você escolher.</p></details>
   <details><summary>O app garante lucro?</summary><p>Ela estima os resultados com base nos dados que você preenche. Os exemplos são ilustrativos; o preço final e as vendas dependem do seu negócio.</p></details>
 </div></section>
 </main>

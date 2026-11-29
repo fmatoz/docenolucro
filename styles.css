@@ -461,3 +461,20 @@ dialog .button{margin-top:24px}
 /* Valor de cada item no card da oferta */
 .item-value{flex-shrink:0;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
 .item-value.is-free{text-decoration:none;color:#1c9358;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+
+/* Dois planos: Completo em destaque, Básico como alternativa */
+.offer-layout.plans{max-width:1000px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.plan-full{position:relative;border:2px solid #49dd91;box-shadow:0 24px 60px #1c071b55}
+.plan-ribbon{position:absolute;top:16px;right:16px;z-index:1;padding:6px 12px;border-radius:30px;background:#49dd91;color:#0f3b25;font-size:.62rem;font-weight:800;letter-spacing:.12em}
+.plan-basic{box-shadow:0 12px 30px #1c071b30;margin-top:28px}
+.plan-basic .offer-summary{background:#faf6f8}
+.plan-list{list-style:none;margin:0;padding:22px 28px 6px;display:grid;gap:12px;font-size:.92rem}
+.plan-list li{display:flex;align-items:center;gap:10px;line-height:1.35}
+.plan-list li::before{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:.75rem;font-weight:900}
+.plan-list .yes::before{content:"✓";background:#e3f6ea;color:#1c9358}
+.plan-list .no{color:#a1919a;text-decoration:line-through}
+.plan-list .no::before{content:"✕";background:#f3ecef;color:#b9a7b0}
+.plan-price{display:block;font-size:2.6rem;font-weight:800;color:var(--wine);letter-spacing:-.05em;line-height:1.2}
+.plan-basic-button{background:#fff;color:var(--wine);border:2px solid var(--wine);box-shadow:none}
+.plan-basic-button:hover{background:#fbf3f7}
+@media(max-width:860px){.offer-layout.plans{grid-template-columns:1fr;max-width:580px;gap:18px}.plan-basic{margin-top:0}}
