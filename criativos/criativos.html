@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
+  .f { display: none; position: relative; overflow: hidden; }
+  .f.on { display: flex; flex-direction: column; }
+  .img { width: 1080px; height: 1350px; } .reel { width: 1080px; height: 1920px; }
+  .wine { background: radial-gradient(ellipse at 50% 35%, #6a3150 0%, #4c2038 45%, #28131f 100%); color: #fff; }
+  em { font-style: normal; color: #ffbfd5; }
+  .cta { align-self: center; padding: 26px 60px; border-radius: 22px; background: #49dd91; color: #0f3b25; font-size: 46px; font-weight: 900; box-shadow: 0 10px 0 #2fa96a; }
+  .ctaline { text-align: center; font-size: 42px; font-weight: 900; letter-spacing: -.5px; color: #111; }
+  /* NOTÍCIA */
+  .news { background: #fff; color: #111; }
+  .news .top { background: #c4161c; color: #fff; text-align: center; font-size: 64px; font-weight: 900; padding: 46px 0 40px; letter-spacing: 1px; }
+  .news .body { padding: 60px 90px 0; }
+  .news h1 { font-size: 72px; line-height: 1.08; letter-spacing: -2px; font-weight: 900; }
+  .news h1 span { color: #c4161c; }
+  .news p { font-size: 38px; line-height: 1.35; margin-top: 30px; color: #222; }
+  .news .pic { margin: 44px 90px 0; height: 500px; border-radius: 30px; overflow: hidden; background: #f3e9ee; }
+  .news .pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .news .foot { margin-top: auto; padding: 0 60px 70px; }
+  /* TELA DIVIDIDA */
+  .split .half { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+  .split .a { background: #fff4f4; } .split .b { background: #effaf3; }
+  .split .lbl { font-size: 34px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #705d68; }
+  .split .p { font-size: 150px; font-weight: 900; letter-spacing: -6px; line-height: 1.05; color: #30202a; }
+  .split .s { font-size: 46px; font-weight: 800; }
+  .split .a .s { color: #d92d20; } .split .b .s { color: #17a35a; }
+  .split .band { background: linear-gradient(90deg, #c4161c, #f43f45); color: #fff; text-align: center; font-size: 54px; font-weight: 900; padding: 34px 20px; letter-spacing: .5px; }
+  .split .foot { background: #fff; padding: 30px 0 50px; }
+  /* TWEET */
+  .tw { background: #202022; color: #fff; justify-content: center; padding: 0 80px; }
+  .tw .head { display: flex; align-items: center; gap: 22px; }
+  .tw .av { width: 104px; height: 104px; border-radius: 50%; background: #f6dce7 url(../assets/doce-icon.svg) center/70% no-repeat; }
+  .tw .name { font-size: 40px; font-weight: 800; } .tw .at { font-size: 32px; color: #9a9aa0; }
+  .tw .txt { font-size: 50px; line-height: 1.35; margin-top: 34px; }
+  .tw .txt b { color: #ffbfd5; }
+  .tw .media { margin-top: 44px; height: 560px; border-radius: 30px; overflow: hidden; background: #fff; }
+  .tw .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* REEL: telas com legenda grande */
+  .reel.wine { align-items: center; justify-content: center; text-align: center; padding: 120px 80px; }
+  .tag { display: inline-block; padding: 16px 34px; border-radius: 60px; background: #ffffff1c; border: 2px solid #ffffff33; font-size: 34px; font-weight: 800; letter-spacing: 4px; color: #ffd6e5; }
+  .reel h1 { font-size: 104px; line-height: 1.04; letter-spacing: -3.5px; font-weight: 900; margin-top: 40px; }
+  .reel .big { font-size: 280px; font-weight: 900; letter-spacing: -12px; line-height: 1; margin-top: 30px; }
+  .reel .big small { font-size: 110px; letter-spacing: -3px; vertical-align: 90px; margin-right: 14px; }
+  .reel .sub { font-size: 46px; color: #ecdde4; margin-top: 30px; line-height: 1.3; }
+  .card { background: #fff; color: #30202a; border-radius: 40px; padding: 50px 56px; box-shadow: 0 40px 90px #0008; text-align: left; width: 100%; margin-top: 50px; }
+  .card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; font-size: 44px; margin-top: 22px; }
+  .card .row:first-child { margin-top: 0; }
+  .card .n { font-size: 96px; font-weight: 900; letter-spacing: -3px; }
+  .bad { color: #d92d20; } .good { color: #17a35a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; margin-top: 60px; }
+  .chip { padding: 22px 40px; border-radius: 60px; background: #fff; color: #4c2038; font-size: 48px; font-weight: 800; box-shadow: 0 14px 36px #0006; }
+  .chip.hot { background: #ffd23f; color: #3b2600; }
+  .proof { width: 860px; height: 860px; border-radius: 40px; overflow: hidden; box-shadow: 0 40px 90px #0008; margin-top: 50px; }
+  .proof img { width: 100%; height: 100%; object-fit: cover; }
+  .hl { background: #ffd23f; color: #3b2600; padding: 0 18px; border-radius: 14px; }
+  .list { font-size: 50px; line-height: 1.75; text-align: left; margin-top: 50px; }
+  .list i { font-style: normal; color: #49dd91; margin-right: 16px; font-weight: 900; }
+  .now { font-size: 240px; font-weight: 900; letter-spacing: -10px; color: #49dd91; line-height: 1; margin-top: 30px; }
+  .from { font-size: 54px; color: #c9aebb; margin-top: 50px; }
+  .seal { width: 380px; height: 380px; border-radius: 50%; background: #fff; color: #4c2038; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 14px solid #ffc3d8; }
+  .seal b { font-size: 170px; line-height: .9; } .seal span { font-size: 34px; font-weight: 800; letter-spacing: 4px; }
+  /* POV: legenda em cima, vídeo embaixo (o vídeo entra pelo ffmpeg na área transparente) */
+  .pov { background: #fff; color: #111; align-items: center; }
+  .pov .t { padding: 110px 70px 0; text-align: center; font-size: 64px; font-weight: 900; line-height: 1.15; letter-spacing: -1.5px; height: 420px; }
+  .pov .t span { color: #c4161c; }
+  .pov .hole { width: 740px; height: 1340px; border-radius: 50px; background: #111; }
+  .pov .b { position: absolute; bottom: 0; left: 0; right: 0; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; }
+</style></head>
+<body>
+
+<!-- IMAGEM 1 · NOTÍCIA -->
+<section class="f img news" id="img1">
+  <div class="top">CONFEITARIA</div>
+  <div class="body"><h1><span>A conta que ninguém faz:</span> bolo no pote a R$&nbsp;15 deixa só R$&nbsp;3,60</h1>
+  <p>Uma cliente descobriu que um dos produtos dela dava <b>3% de lucro</b>. Faça a sua conta antes de vender o próximo.</p></div>
+  <div class="pic"><img src="../assets/doce-depoimento-03.webp" alt=""></div>
+  <div class="foot"><div class="ctaline">TOQUE EM SAIBA MAIS E FAÇA A SUA CONTA</div></div>
+</section>
+
+<!-- IMAGEM 2 · TELA DIVIDIDA -->
+<section class="f img split" id="img2">
+  <div class="half a"><div class="lbl">Bolo no pote · como muita gente cobra</div><div class="p">R$ 15</div><div class="s">Sobra só R$ 3,60</div></div>
+  <div class="band">A MESMA RECEITA. OUTRO LUCRO.</div>
+  <div class="half b"><div class="lbl">Com a conta certa no app</div><div class="p">R$ 18</div><div class="s">Sobra R$ 6,60 · +83%</div></div>
+  <div class="foot"><div class="ctaline">APP DOCE NO LUCRO · TOQUE EM SAIBA MAIS</div></div>
+</section>
+
+<!-- IMAGEM 3 · TWEET -->
+<section class="f img tw" id="img3">
+  <div class="head"><div class="av"></div><div><div class="name">Doce no Lucro</div><div class="at">@docenolucro · 10 min</div></div></div>
+  <div class="txt">Você não cobra pouco porque é boazinha.<br><br>Você cobra pouco porque <b>nunca colocou o seu tempo na conta.</b> 🧁</div>
+  <div class="media"><img src="../criativos/frames/app-receita.png" alt=""></div>
+</section>
+
+<!-- REEL 1 · CONTA (telas) -->
+<section class="f reel wine" id="r1a"><span class="tag">BOLO NO POTE</span><div class="big"><small>R$</small>15</div><p class="sub">o mesmo preço da concorrência</p></section>
+<section class="f reel wine" id="r1b"><span class="tag">BOLO NO POTE A R$ 15</span><h1>Você está trabalhando <em>de graça?</em></h1></section>
+<section class="f reel wine" id="r1c"><span class="tag">O QUE VOCÊ CALCULA</span><div class="card"><div class="row"><span>Só os ingredientes</span><span class="n">R$ 6,20</span></div><div class="row"><span>Sobra por pote</span><span class="n">R$ 8,80</span></div></div><p class="sub">Parece ótimo, né?</p></section>
+<section class="f reel wine" id="r1d"><h1 style="font-size:90px">Só que ninguém conta…</h1><div class="chips"><span class="chip">🥣 Pote</span><span class="chip">🍴 Colher</span><span class="chip">🏷️ Etiqueta</span></div></section>
+<section class="f reel wine" id="r1e"><h1 style="font-size:90px">Só que ninguém conta…</h1><div class="chips"><span class="chip">🥣 Pote</span><span class="chip">🍴 Colher</span><span class="chip">🏷️ Etiqueta</span><span class="chip">🔥 Gás</span><span class="chip">💡 Energia</span><span class="chip hot">⏰ O seu tempo</span></div></section>
+<section class="f reel wine" id="r1f"><span class="tag">A CONTA REAL</span><div class="card"><div class="row"><span>Custo real</span><span class="n">R$ 11,40</span></div><div class="row"><span>Sobra só</span><span class="n bad">R$ 3,60</span></div></div><p class="sub">Menos da metade do que você imaginava.</p></section>
+<section class="f reel wine" id="rend"><span class="tag">APP DOCE NO LUCRO</span><h1>Descubra o preço <em>certo</em> dos seus doces</h1><p class="sub" style="margin-bottom:70px">App + planilha + bônus por R$ 27</p><div class="cta">Toque em Saiba mais</div></section>
+
+<!-- REEL 2 · POV (fundo; o vídeo do app entra no buraco) -->
+<section class="f reel pov" id="r2"><div class="t">POV: você colocou o preço do seu <span>bolo no pote</span> no app</div><div class="hole"></div><div class="b">👇 Toque em Saiba mais</div></section>
+
+<!-- REEL 3 · NOTÍCIA + OFERTA -->
+<section class="f reel news" id="r3a"><div class="top">CONFEITARIA</div><div class="body"><h1><span>Confeiteira descobre</span> que um dos seus doces dava 3% de lucro</h1></div><div class="proof" style="align-self:center;width:900px;height:900px"><img src="../assets/doce-depoimento-03.webp" alt=""></div></section>
+<section class="f reel wine" id="r3b"><span class="tag">TUDO ISSO VALE R$ 124</span><div class="list"><div><i>✓</i>App Doce no Lucro</div><div><i>✓</i>Planilha no Google</div><div><i>✓</i>Mensagens para WhatsApp</div><div><i>✓</i>Checklist da encomenda</div><div><i>✓</i>Suporte no WhatsApp</div></div><div class="from">Hoje por</div><div class="now">R$ 27</div><p class="sub">Pagamento único · sem mensalidade</p></section>
+<section class="f reel wine" id="r3c"><div class="seal"><b>7</b><span>DIAS DE</span><span>GARANTIA</span></div><h1 style="font-size:90px">Descubra quanto sobra <em>de verdade</em></h1><p class="sub" style="margin-bottom:60px">em cada doce que você vende</p><div class="cta">Toque em Saiba mais</div></section>
+
+<script>
+  const id = location.hash.slice(1) || "img1";
+  const el = document.getElementById(id); el.classList.add("on");
+  document.body.style.width = el.offsetWidth + "px"; document.body.style.height = el.offsetHeight + "px";
+</script>
+</body></html>
