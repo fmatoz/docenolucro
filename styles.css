@@ -343,7 +343,7 @@ dialog .button{margin-top:24px}
 .hero-vsl .hero-facts{justify-content:center;margin-top:18px}
 .hero-vsl .hero-action{margin-top:25px}
 .hero-vsl .hero-action>.button{min-width:390px}
-.vsl-frame{width:min(100%,860px);margin:auto;aspect-ratio:16/9;border:1px solid #e6b9cd;border-radius:14px;position:relative;overflow:hidden;isolation:isolate;background:#1d0c18;box-shadow:0 18px 48px #18071240}
+.vsl-frame{width:min(100%,400px);margin:auto;aspect-ratio:9/16;border:1px solid #e6b9cd;border-radius:14px;position:relative;overflow:hidden;isolation:isolate;background:#1d0c18;box-shadow:0 18px 48px #18071240}
 .vsl-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#fff7fa,#efd5e2);padding-bottom:24px}
 .vsl-cover>img{width:auto;height:105%;max-width:90%;object-fit:contain}
 .vsl-frame:not([data-state="pending"]) .vsl-cover{padding:0;background:#190c17}
