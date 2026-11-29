@@ -250,27 +250,5 @@
     update();
   }
 
-  // Exemplos de custeio da planilha, sem prometer resultado para uma receita real.
-  const examples = {
-    brigadeiro: { name: "Brigadeiro tradicional", quantity: 100, total: 107.326, unit: 1.5 },
-    brownie: { name: "Brownie de chocolate", quantity: 24, total: 66.4557833, unit: 3.7 },
-    pote: { name: "Bolo no pote", quantity: 12, total: 105.477, unit: 11.8 }
-  };
-  const renderExample = (key) => {
-    const item = examples[key];
-    const total = item.total;
-    const revenue = item.quantity * item.unit;
-    $("#demo-name").textContent = item.name;
-    $("#demo-quantity").textContent = item.quantity + " unidades";
-    $("#demo-cost").textContent = money.format(total);
-    $("#demo-unit").textContent = money.format(item.unit);
-    $("#demo-revenue").textContent = money.format(revenue);
-    $("#demo-profit").textContent = money.format(revenue - total);
-    $("#demo-cost-unit").textContent = money.format(total / item.quantity);
-    $("#demo-margin").textContent = ((revenue - total) / revenue * 100).toFixed(1).replace(".", ",") + "%";
-    document.querySelectorAll("[data-example]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.example === key)));
-  };
-  document.querySelectorAll("[data-example]").forEach((button) => button.addEventListener("click", () => renderExample(button.dataset.example)));
-  renderExample("brigadeiro");
 })();
 
