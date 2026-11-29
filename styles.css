@@ -487,3 +487,8 @@ dialog .button{margin-top:24px}
 .get-grid strong{font-size:1rem;color:var(--wine);line-height:1.3}
 .get-grid small{font-size:.8rem;color:var(--muted);line-height:1.4}
 @media(max-width:760px){.get-grid{grid-template-columns:repeat(2,1fr);gap:10px}.get-grid li{padding:16px 8px}}
+
+/* Barra de progresso da VSL (curva acelerada no início) */
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:2;background:#ffffff26;pointer-events:none;opacity:0;transition:opacity .3s}
+.vsl-bar>i{display:block;height:100%;width:0;background:#ff5c9a;transition:width .3s linear}
+.vsl-frame:is([data-state="playing"],[data-state="paused"]) .vsl-bar{opacity:1}
