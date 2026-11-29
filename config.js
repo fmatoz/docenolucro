@@ -1,7 +1,7 @@
 /* Configure o novo checkout e o pixel desta oferta antes de abrir as vendas. */
 window.DOCE_NO_LUCRO_CONFIG = Object.freeze({
   // Plano Completo (app + planilha + bônus). Coloque aqui o checkout de R$ 27.
-  checkoutUrl: "",
+  checkoutUrl: "https://pay.wiapy.com/36tL7azZY9",
   price: 27,
   originalPrice: 124,
   // Plano Básico (planilha + bônus em PDF).
