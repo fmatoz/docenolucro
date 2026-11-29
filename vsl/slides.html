@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; background: radial-gradient(ellipse at 50% 40%, #6a3150 0%, #4c2038 45%, #28131f 100%); }
+  .s { position: absolute; inset: 0; display: none; padding: 60px 80px; }
+  .s.on { display: flex; }
+  .center { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .brand { position: absolute; left: 40px; top: 30px; font-family: Georgia, serif; font-size: 24px; opacity: .85; }
+  .brand b { font-weight: 400; color: #ffc3d8; }
+  .tag { display: inline-block; padding: 10px 22px; border-radius: 40px; background: #ffffff1c; border: 1px solid #ffffff33; font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #ffd6e5; }
+  h1 { font-size: 72px; line-height: 1.05; letter-spacing: -2.5px; font-weight: 900; }
+  h1 em, h2 em { font-style: normal; color: #ffbfd5; }
+  h2 { font-size: 50px; line-height: 1.1; letter-spacing: -1.5px; font-weight: 900; }
+  p.sub { font-size: 26px; color: #ecdde4; margin-top: 16px; }
+  .price { font-size: 170px; font-weight: 900; letter-spacing: -6px; line-height: 1; margin-top: 18px; }
+  .price small { font-size: 70px; letter-spacing: -2px; vertical-align: 50px; margin-right: 10px; }
+  .card { background: #fff; color: #30202a; border-radius: 26px; padding: 30px 40px; box-shadow: 0 30px 70px #0007; text-align: left; }
+  .card .lbl { font-size: 16px; font-weight: 800; letter-spacing: 2.5px; color: #705d68; text-transform: uppercase; }
+  .card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 40px; font-size: 30px; margin-top: 14px; }
+  .card .big { font-size: 64px; font-weight: 900; letter-spacing: -2px; }
+  .bad { color: #d92d20 !important; } .good { color: #17a35a !important; } .goodbg { background: #effaf3; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; max-width: 980px; }
+  .chip { padding: 14px 26px; border-radius: 40px; background: #fff; color: #4c2038; font-size: 30px; font-weight: 800; box-shadow: 0 10px 30px #0005; }
+  .chip.hot { background: #ffd23f; color: #3b2600; }
+  .phone { position: absolute; left: 150px; top: 40px; width: 300px; height: 640px; border-radius: 44px; background: #120810; box-shadow: 0 30px 80px #000a, 0 0 0 3px #ffffff22; }
+  .side { position: absolute; left: 540px; right: 70px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .callout { background: #fff; color: #30202a; border-radius: 22px; padding: 22px 30px; box-shadow: 0 20px 50px #0006; }
+  .callout .lbl { font-size: 15px; font-weight: 800; letter-spacing: 2px; color: #705d68; }
+  .callout b { display: block; font-size: 58px; letter-spacing: -2px; line-height: 1.1; }
+  .callout.dim { opacity: .35; }
+  .cmp { display: flex; align-items: center; gap: 40px; margin-top: 40px; }
+  .cmp div { font-size: 90px; font-weight: 900; letter-spacing: -3px; }
+  .cmp s { color: #c9aebb; font-size: 70px; }
+  .cmp small { display: block; font-size: 18px; letter-spacing: 2px; font-weight: 700; color: #c9aebb; text-transform: uppercase; }
+  .proof { width: 520px; height: 520px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px #0008; margin-top: 10px; }
+  .proof img { width: 100%; height: 100%; object-fit: cover; }
+  .hl { background: #ffd23f; color: #3b2600; padding: 2px 14px; border-radius: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 220px); gap: 22px; margin-top: 34px; }
+  .grid div { background: #fff; color: #30202a; border-radius: 20px; overflow: hidden; font-size: 19px; font-weight: 800; text-align: center; box-shadow: 0 18px 40px #0006; }
+  .grid img { width: 100%; height: 170px; object-fit: cover; display: block; }
+  .grid span { display: block; padding: 12px 10px 14px; line-height: 1.2; }
+  .offer { display: flex; gap: 60px; align-items: center; }
+  .list { font-size: 26px; line-height: 1.9; text-align: left; }
+  .list s { color: #c9aebb; margin-left: 12px; font-size: 22px; }
+  .list i { font-style: normal; color: #49dd91; margin-right: 10px; font-weight: 900; }
+  .pricebox { text-align: center; }
+  .pricebox .from { font-size: 30px; color: #c9aebb; } .pricebox .from s { font-weight: 700; }
+  .pricebox .now { font-size: 150px; font-weight: 900; letter-spacing: -6px; color: #49dd91; line-height: 1.05; }
+  .pricebox .once { font-size: 22px; color: #ecdde4; }
+  .seal { width: 220px; height: 220px; border-radius: 50%; background: #fff; color: #4c2038; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 20px 60px #0007; border: 8px solid #ffc3d8; }
+  .seal b { font-size: 96px; line-height: .9; } .seal span { font-size: 20px; font-weight: 800; letter-spacing: 3px; }
+  .cta { margin-top: 34px; padding: 24px 50px; border-radius: 18px; background: #49dd91; color: #0f3b25; font-size: 40px; font-weight: 900; box-shadow: 0 8px 0 #2fa96a; }
+  .arrow { font-size: 60px; margin-top: 18px; color: #49dd91; }
+</style></head>
+<body>
+<div class="brand">doce <b>no lucro</b></div>
+
+<section class="s center" id="s1a"><span class="tag">BOLO NO POTE</span><div class="price"><small>R$</small>15</div><p class="sub">o mesmo preço da concorrência</p></section>
+<section class="s center" id="s1b"><span class="tag">BOLO NO POTE A R$ 15</span><h1 style="margin-top:26px">Você está trabalhando<br><em>de graça?</em></h1></section>
+
+<section class="s center" id="poster" style="justify-content:flex-start;padding-top:70px"><span class="tag">BOLO NO POTE A R$ 15</span><h1 style="margin-top:18px;font-size:64px">Você está trabalhando <em>de graça?</em></h1><p class="sub" style="margin-top:300px">Veja a conta em menos de 2 minutos</p></section>
+<section class="s center" id="s2"><span class="tag">O QUE VOCÊ CALCULA</span>
+  <div class="card" style="margin-top:30px;width:720px"><div class="row"><span>Só os ingredientes</span><span class="big">R$ 6,20</span></div><div class="row"><span>Sobra por pote</span><span class="big">R$ 8,80</span></div></div>
+  <p class="sub">Parece ótimo, né?</p></section>
+
+<section class="s center" id="s3a"><h2>Só que ninguém conta…</h2><div class="chips"><span class="chip">🥣 Pote</span><span class="chip">🍴 Colher</span><span class="chip">🏷️ Etiqueta</span></div></section>
+<section class="s center" id="s3b"><h2>Só que ninguém conta…</h2><div class="chips"><span class="chip">🥣 Pote</span><span class="chip">🍴 Colher</span><span class="chip">🏷️ Etiqueta</span><span class="chip">🔥 Gás</span><span class="chip">💡 Energia</span><span class="chip hot">⏰ O seu tempo</span></div></section>
+<section class="s center" id="s3c"><span class="tag">A CONTA REAL</span>
+  <div class="card" style="margin-top:30px;width:720px"><div class="row"><span>Custo real do pote</span><span class="big">R$ 11,40</span></div><div class="row"><span>Sobra só</span><span class="big bad">R$ 3,60</span></div></div>
+  <p class="sub">Menos da metade do que você imaginava.</p></section>
+
+<section class="s center" id="s4"><div class="proof"><img src="../assets/doce-depoimento-03.webp" alt=""></div><p class="sub" style="font-size:34px;font-weight:800;color:#fff">Um produto com <span class="hl">3% de lucro</span></p></section>
+
+<section class="s" id="s5a"><div class="phone"></div><div class="side"><span class="tag" style="align-self:flex-start">POR ISSO EU CRIEI</span><h1>Doce<br><em>no Lucro</em></h1><p class="sub">Um app direto no seu celular.</p></div></section>
+<section class="s" id="s5"><div class="phone"></div><div class="side"><h2>Você coloca os custos.<br><em>Ele mostra o preço.</em></h2><p class="sub">E quanto sobra em cada doce.</p></div></section>
+<section class="s" id="s5b"><div class="phone"></div><div class="side"><div class="callout"><span class="lbl">PREÇO CERTO DO POTE</span><b class="good">R$ 18,00</b></div><div class="callout dim"><span class="lbl">SOBRA POR POTE</span><b>R$ 6,60</b></div></div></section>
+<section class="s" id="s5c"><div class="phone"></div><div class="side"><div class="callout"><span class="lbl">PREÇO CERTO DO POTE</span><b class="good">R$ 18,00</b></div><div class="callout"><span class="lbl">SOBRA POR POTE</span><b class="good">R$ 6,60</b></div></div></section>
+<section class="s center" id="s5d"><span class="tag">30 POTES POR SEMANA</span><div class="cmp"><div><s>R$ 108</s><small>preço da concorrência</small></div><div style="color:#c9aebb">→</div><div style="color:#49dd91">R$ 198<small>preço certo</small></div></div><p class="sub">no seu bolso, toda semana</p></section>
+
+<section class="s" id="s6"><div class="phone"></div><div class="side"><span class="tag" style="align-self:flex-start">CHEGOU ENCOMENDA?</span><h2>O valor certo<br><em>do pedido.</em></h2><p class="sub">Quantidade, pagamento e entrega.<br>Sem calculadora, sem chute.</p></div></section>
+
+<section class="s" id="s7a"><div class="phone"></div><div class="side"><span class="tag" style="align-self:flex-start">DENTRO DO APP</span><h2>+ 3 bônus<br><em>inclusos</em></h2><p class="sub">Vídeo de uso, mensagens prontas<br>para WhatsApp e checklist.</p></div></section>
+<section class="s center" id="s7b"><h2>Tudo isso <em>incluso</em></h2><div class="grid">
+  <div><img src="../assets/doce-bonus-aula-mockup.webp" alt=""><span>Vídeo: sua<br>primeira receita</span></div>
+  <div><img src="../assets/doce-bonus-whatsapp-mockup.webp" alt=""><span>Mensagens para<br>WhatsApp</span></div>
+  <div><img src="../assets/doce-bonus-checklist-mockup.webp" alt=""><span>Checklist da<br>encomenda</span></div>
+  <div><img src="../assets/doce-capa-kit.webp" alt=""><span>Planilha no<br>Google</span></div></div>
+  <p class="sub">+ suporte no WhatsApp</p></section>
+
+<section class="s center" id="s8"><div class="offer">
+  <div class="list"><div><i>✓</i>App Doce no Lucro<s>R$ 47</s></div><div><i>✓</i>Vídeo de uso<s>R$ 19</s></div><div><i>✓</i>Mensagens para WhatsApp<s>R$ 17</s></div><div><i>✓</i>Checklist da encomenda<s>R$ 14</s></div><div><i>✓</i>Planilha no Google<s>R$ 27</s></div><div><i>✓</i>Suporte no WhatsApp</div></div>
+  <div class="pricebox"><div class="from">De <s>R$ 124</s> por</div><div class="now">R$ 27</div><div class="once">Pagamento único · sem mensalidade</div></div></div></section>
+
+<section class="s center" id="s9"><div class="seal"><b>7</b><span>DIAS DE</span><span>GARANTIA</span></div><div class="cta">Clique no botão abaixo</div><div class="arrow">↓</div></section>
+
+<script>
+  const id = location.hash.slice(1) || "s1a";
+  document.getElementById(id).classList.add("on");
+  if (["s5a","s5","s5b","s5c","s6","s7a"].includes(id)) document.querySelector(".brand").style.display = "none";
+</script>
+</body></html>

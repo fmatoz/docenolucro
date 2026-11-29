@@ -5,3 +5,6 @@ node_modules/
 dist/
 *.tar.gz
 
+vsl/tmp/
+vsl/contact.png
+vsl/frames.png
