@@ -2,7 +2,7 @@
 window.DOCE_NO_LUCRO_CONFIG = Object.freeze({
   checkoutUrl: "https://pay.wiapy.com/ShAhZYwpBE84",
   price: 27,
-  originalPrice: 97,
+  originalPrice: 124,
   supportEmail: "",
   // VSL horizontal: arquivo MP4/WebM local em assets/ ou URL HTTPS direta.
   videoUrl: "assets/doce-no-lucro-vsl-d3f09b240505.mp4",

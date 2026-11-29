@@ -52,12 +52,12 @@ Gravar o app no celular (ou no navegador em tamanho de celular), com o exemplo d
 ## Cena 07 — Bônus dentro do app (68–80s)
 **Tela:** aba Bônus. Reaproveitar trechos de `03-bonus-video-de-uso`, `04-bonus-checklist` e `05-bonus-mensagens`, acelerados.
 
-> E dentro do app você ainda tem três bônus: um vídeo te ensinando a usar do zero, mensagens prontas pra responder orçamento no WhatsApp, e um checklist pra nenhuma encomenda sair errada. Além do suporte no WhatsApp pra tirar suas dúvidas.
+> E dentro do app você ainda tem três bônus: um vídeo te ensinando a usar do zero, mensagens prontas pra responder orçamento no WhatsApp, e um checklist pra nenhuma encomenda sair errada. E se você gosta de usar no computador, também leva a planilha Doce no Lucro, com as mesmas contas. Além do suporte pra tirar suas dúvidas.
 
 ## Cena 08 — Oferta (80–90s)
-**Tela:** R$ 97 riscado → **R$ 27**. Valores de cada item aparecendo (app R$ 47, bônus R$ 19, R$ 17, R$ 14).
+**Tela:** R$ 124 riscado → **R$ 27**. Valores de cada item aparecendo (app R$ 47, bônus R$ 19, R$ 17, R$ 14, planilha R$ 27).
 
-> Tudo isso vale noventa e sete reais. Mas hoje, você leva o app completo, com os três bônus, por apenas vinte e sete reais. Pagamento único, sem mensalidade.
+> Tudo isso vale cento e vinte e quatro reais. Mas hoje, você leva o app completo, a planilha e os três bônus por apenas vinte e sete reais. Pagamento único, sem mensalidade.
 
 ## Cena 09 — Garantia e chamada (90–100s)
 **Tela:** selo "7 dias de garantia" → reaproveitar `07-encerramento` com "COMPRE AGORA".
@@ -73,6 +73,6 @@ Gravar o app no celular (ou no navegador em tamanho de celular), com o exemplo d
 | Abre com "Fala, minha amiga confeiteira" | Abre com a dor: "você está trabalhando de graça" |
 | Metade do vídeo é tour da planilha | O app aparece só para mostrar o número e a encomenda |
 | Exemplos R$ 1,90 / R$ 58,49 e R$ 18 / R$ 64,95 | Um exemplo só: bolo no pote, igual à página, aos anúncios e ao app |
-| Planilha por R$ 10 | App completo por R$ 27, com os bônus dentro |
+| Planilha por R$ 10 | App completo + planilha por R$ 27, com os bônus dentro |
 | Sem prova | Print dos 3% no meio do vídeo |
 | Sem garantia | Garantia antes do botão |
