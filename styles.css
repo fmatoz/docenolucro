@@ -2,7 +2,7 @@
 :root{--wine:#4c2038;--deep:#28131f;--ink:#30202a;--muted:#705d68;--rose:#fff5f8;--accent:#a32f59;--green:#49dd91;--line:#eadce2;--white:#fff;font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
 a{color:inherit}button{font:inherit;cursor:pointer}
@@ -429,39 +429,35 @@ dialog .button{margin-top:24px}
 .faq-items details p{padding:0 64px 21px 22px;line-height:1.8}
 @media(max-width:760px){.faq.section{padding-block:30px 44px}.faq .section-heading{margin-bottom:22px}.faq-items{gap:9px}.faq-items summary{padding:16px;gap:12px;font-size:.87rem}.faq-items details p{padding:0 16px 19px;font-size:.83rem}}
 
-
-
-/* Conta em 3 passos: um único exemplo, legível no celular */
-.math-section{background:#fff5f8;border-block:1px solid var(--line)}
-.math-section .section-heading>p:last-child{margin-top:12px;font-size:.95rem;color:var(--muted)}
+/* A conta: um exemplo único (bolo no pote R$ 15) */
+.math-section{background:linear-gradient(180deg,#fff5f8,#fff);border-block:1px solid var(--line)}
+.math-case{max-width:720px;margin:0 auto 28px;padding:22px 26px;border-radius:18px;background:linear-gradient(105deg,#a32f59,#6e1f3e);color:#fff;text-align:center;box-shadow:0 14px 36px #a32f5933}
+.math-case-tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.14em;padding:5px 12px;border-radius:30px;background:#ffffff22;margin-bottom:12px}
+.math-case-text{font-size:clamp(1.25rem,3.4vw,1.6rem);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.math-case-text strong{color:#ffd6e5}
+.math-case-text .math-price{display:inline-block;padding:0 10px;border-radius:8px;background:#fff;color:var(--accent)}
 .math-steps{list-style:none;margin:0 auto;padding:0;max-width:720px;display:grid;gap:12px}
-.math-step{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left}
-.math-step p{margin:6px 0 0;font-size:1rem;line-height:1.5}
-.math-label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.math-result{font-size:1.15rem!important;font-weight:700}
-.math-result b{font-size:1.5rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.math-step.is-bad{border-color:#f0b9b9;background:#fff6f6}
-.math-step.is-bad .math-label,.math-step.is-bad .math-result b{color:#b42318}
-.math-step.is-good{border-color:#a8dcbc;background:#effaf3}
-.math-step.is-good .math-label,.math-step.is-good .math-result b{color:#17653f}
-.math-total{max-width:720px;margin:20px auto 0;text-align:center;font-size:1.1rem;line-height:1.5}
-.math-total strong{color:#17653f;font-size:1.35rem}
-.math-note{text-align:center;font-size:.72rem;color:var(--muted);margin-top:8px}
-@media (min-width:761px){.math-steps{grid-template-columns:repeat(3,1fr)}}
+.math-step{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 20px #4c203810}
+.math-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f3e6ec;color:var(--wine);font-weight:800;font-size:.95rem}
+.math-label{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.math-step p{font-size:.95rem;line-height:1.45}
+.math-result{display:flex;flex-direction:column;align-items:flex-end;font-size:.72rem!important;color:var(--muted);text-align:right;white-space:nowrap}
+.math-result b{font-size:1.55rem;letter-spacing:-.04em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.math-step.is-bad{border-color:#f1c4c4;background:#fff8f8}
+.math-step.is-bad .math-num{background:#fde2e2;color:#b42318}.math-step.is-bad .math-result b{color:#b42318}
+.math-step.is-good{border-color:#a8dcbc;background:#f2fbf5;box-shadow:0 10px 28px #17653f1f}
+.math-step.is-good .math-num{background:#17653f;color:#fff}.math-step.is-good .math-result b{color:#17653f}
+.math-total{max-width:720px;margin:20px auto 0;padding:22px;border-radius:18px;background:var(--deep);color:#fff;text-align:center}
+.math-total>p{font-size:1rem;color:#ecdde4}.math-total strong{color:#fff}
+.math-compare{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
+.math-compare>span{display:flex;white-space:nowrap;flex-direction:column;font-weight:800;font-size:1.5rem;letter-spacing:-.03em;line-height:1.2}
+.math-compare s{color:#c9aebb;font-size:1.25rem}
+.math-compare small{white-space:normal;max-width:120px;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c9aebb;margin-top:4px}
+.math-compare .win{color:var(--green);font-size:2.2rem}
+.math-compare .arrow{color:#c9aebb;font-size:1.4rem}
+.math-note{text-align:center;font-size:.72rem;color:var(--muted);margin-top:12px}
+@media(max-width:520px){.math-step{grid-template-columns:auto 1fr;gap:6px 12px;padding:16px}.math-result{grid-column:2;flex-direction:row;align-items:baseline;gap:8px;justify-content:flex-start}.math-case{padding:18px 16px}.math-compare .win{font-size:1.9rem}}
 
-/* O que você recebe: lista compacta em vez de cards de tela cheia */
-.kit-list{list-style:none;margin:0 auto;padding:0;max-width:620px;display:grid;gap:10px}
-.kit-list li{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.kit-list img,.kit-list .support-mark{width:64px;height:64px;flex-shrink:0;border-radius:8px;object-fit:cover}
-.kit-list .support-mark{display:grid;place-items:center;background:#e9f8ef;color:#1f8a4c}
-.kit-list .support-mark svg{width:30px;height:30px}
-.kit-list div{display:flex;flex-direction:column;gap:2px;text-align:left}
-.kit-list strong{font-size:.98rem;line-height:1.3}
-.kit-list span{font-size:.84rem;color:var(--muted);line-height:1.45}
-.kit-tag{font-size:.6rem;letter-spacing:.12em;color:var(--accent)}
-.kit-list div{flex:1}
-.kit-value{flex-shrink:0;font-size:.85rem;color:var(--muted);font-weight:600}
-.kit-value.is-free{text-decoration:none;color:#1f8a4c;font-size:.75rem}
-.kit-total{max-width:620px;margin:18px auto 0;text-align:center;font-size:1.05rem}
-.kit-total s{color:var(--muted)}
-.kit-total strong{color:#17653f;font-size:1.3rem}
+/* Valor de cada item no card da oferta */
+.item-value{flex-shrink:0;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
+.item-value.is-free{text-decoration:none;color:#1c9358;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
