@@ -10,7 +10,7 @@ window.DOCE_NO_LUCRO_CONFIG = Object.freeze({
   },
   supportEmail: "",
   // VSL horizontal: arquivo MP4/WebM local em assets/ ou URL HTTPS direta.
-  videoUrl: "assets/doce-no-lucro-vsl3v-bdcac8aaadd3.mp4",
+  videoUrl: "assets/doce-no-lucro-vsl3v-979edf8847eb.mp4",
   videoPreviewUrl: "",
   videoPosterUrl: "assets/doce-no-lucro-vsl3v-poster-219d08ea2698.webp",
   // Somente relatos reais, com autorização. Campos: name, text, photoUrl (opcional).

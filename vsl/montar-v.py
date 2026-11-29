@@ -39,10 +39,12 @@ for i, t in enumerate(T):
         run(["-loop", "1", "-framerate", "30", "-t", f"{dur}", "-i", png, "-vf", vf, *ENC, "-t", f"{dur}", out])
     else:
         n, ss, sp = GRAV[tela]
-        fc = (f"[1:v]crop=1170:2392:0:140,setpts=(PTS-STARTPTS)/{sp},fps=30,scale=600:-2[v];"
-              f"[0:v][v]overlay=240:611,format=yuv420p{fade}[o]")
+        # tela do celular encaixada na moldura (608x1238, cantos arredondados pela máscara)
+        fc = (f"[1:v]crop=1170:2382:0:140,setpts=(PTS-STARTPTS)/{sp},fps=30,scale=608:1238,format=rgba[v];"
+              f"[2:v]format=gray,scale=608:1238[m];[v][m]alphamerge[va];"
+              f"[0:v][va]overlay=236:606,format=yuv420p{fade}[o]")
         run(["-loop", "1", "-framerate", "30", "-i", png, "-ss", f"{ss}", "-i", os.path.join(VSL, REC[n]),
-             "-filter_complex", fc, "-map", "[o]", "-an", *ENC, "-t", f"{dur}", out])
+             "-loop", "1", "-i", os.path.join(PNG, "mask.png"), "-filter_complex", fc, "-map", "[o]", "-an", *ENC, "-t", f"{dur}", out])
     print("ok", tela, dur)
 lst = os.path.join(TMP, "lista.txt")
 open(lst, "w", encoding="utf-8").writelines(f"file '{p}'\n" for p in parts)
