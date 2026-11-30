@@ -40,6 +40,10 @@
     const browser = visitorId();
     return event + "_" + pageId + (browser ? "__vid_" + browser : "");
   };
+  // Sinais de pessoa real: toque, clique, rolagem ou tecla antes do evento. Robôs costumam não ter.
+  let interacted = false;
+  ["pointerdown", "touchstart", "scroll", "keydown", "wheel"].forEach(type =>
+    window.addEventListener(type, () => { interacted = true; }, { passive: true, once: true, capture: true }));
   const sent = new Set();
   const buffered = new Set();
   // Valor do plano clicado (Básico ou Completo) para IC e relatórios.
@@ -151,7 +155,9 @@
       offer_name: settings.offerName,
       offer_value: planValue,
       page_url: location.origin + location.pathname,
-      user_agent: navigator.userAgent.slice(0, 500)
+      user_agent: navigator.userAgent.slice(0, 500),
+      automation: navigator.webdriver === true ? "1" : "0",
+      interacted: interacted ? "1" : "0"
     };
     // Formato simples evita preflight no clique de saída. Não bloqueia a compra.
     const body = new URLSearchParams(Object.entries(payload).map(([key, value]) => [key, String(value)]));
