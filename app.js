@@ -180,7 +180,7 @@
       play.hidden = ended;
       end.hidden = !ended;
       play.disabled = loading;
-      label.textContent = loading ? "Carregando…" : "Assista esse Vídeo e Veja como Funciona!";
+      label.textContent = loading ? "Carregando…" : !started && previewVideo ? "🔊 Toque para ouvir" : "Assista esse Vídeo e Veja como Funciona!";
       play.setAttribute("aria-label", loading ? "Carregando vídeo" : !started ? "Assistir ao vídeo com som" : playing ? "Pausar vídeo" : "Continuar vídeo");
     };
     const showError = () => {
@@ -194,7 +194,8 @@
       if (loading) return;
       if (started && !video.paused && !video.ended) { video.pause(); return; }
       error.hidden = true;
-      const mustLoad = !started || video.error;
+      const fromPreview = !started;
+      const mustLoad = video.error || !video.src || video.src !== fullVideo.href;
       started = true;
       loading = true;
       video.muted = false;
@@ -202,7 +203,7 @@
       video.loop = false;
       video.hidden = false;
       if (mustLoad) { video.src = fullVideo.href; video.load(); }
-      if (video.ended) video.currentTime = 0;
+      if (video.ended || (fromPreview && !mustLoad)) video.currentTime = 0;
       update();
       try {
         await video.play();

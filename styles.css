@@ -492,3 +492,9 @@ dialog .button{margin-top:24px}
 .vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:2;background:#ffffff26;pointer-events:none;opacity:0;transition:opacity .3s}
 .vsl-bar>i{display:block;height:100%;width:0;background:#ff5c9a;transition:width .3s linear}
 .vsl-frame:is([data-state="playing"],[data-state="paused"]) .vsl-bar{opacity:1}
+
+.vsl-frame[data-state="preview"] .vsl-toggle{top:auto;bottom:24px;transform:translateX(-50%);width:auto;min-height:58px;padding:12px 26px;font-size:1.05rem;background:#e0457be6;border-color:#fff;animation:vsl-pulse 1.6s ease-in-out infinite}
+@keyframes vsl-pulse{50%{transform:translateX(-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.vsl-frame[data-state="preview"] .vsl-toggle{animation:none}}
+.vsl-frame[data-state="preview"] .vsl-toggle>svg{display:none}
+.vsl-frame[data-state="preview"] #vsl-play-label{white-space:nowrap}
