@@ -213,6 +213,11 @@
       } catch { showError(); }
     };
     play.addEventListener("click", toggle);
+    // toque em qualquer ponto do vídeo inicia (ou pausa) — exceto em botões/links internos
+    frame.addEventListener("click", e => {
+      if (e.target.closest("button, a") || frame.dataset.state === "ended") return;
+      toggle();
+    });
     $("#vsl-retry").addEventListener("click", toggle);
     $("#vsl-replay").addEventListener("click", () => {
       video.currentTime = 0;

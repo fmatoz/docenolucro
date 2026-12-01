@@ -12,7 +12,7 @@ REC = {1: "ScreenRecording_11-29-2026 02-18-38_1.MP4", 2: "ScreenRecording_11-29
 # tela -> (gravação, segundo inicial na gravação, velocidade)
 GRAV = {"s5a": (4, 1.6, 1.0), "s5": (1, 1.0, 1.0), "s5b": (1, 7.1, 1.0), "s5c": (1, 11.6, 1.0),
         "s6": (2, 0.5, 2.2), "s7a": (3, 0.5, 1.44)}
-NARR = os.path.join(VSL, "v2", "narracao-final.mp3")
+NARR = os.path.join(VSL, "v3", "narracao-criamos.mp3")
 OUT = os.path.join(VSL, "v3", "VSL-vertical.mp4"); os.makedirs(os.path.dirname(OUT), exist_ok=True)
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-r", "30", "-threads", "2"]
 
